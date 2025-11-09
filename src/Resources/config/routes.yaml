@@ -1,0 +1,3 @@
+event_debug_test:
+    path: /_event-debug/test
+    controller: Yamous\EventDebugBundle\Controller\TestController::test

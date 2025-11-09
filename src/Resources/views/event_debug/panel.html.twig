@@ -1,0 +1,57 @@
+{% extends '@WebProfiler/Profiler/layout.html.twig' %}
+
+{% block toolbar %}
+    {{ include('@WebProfiler/Profiler/toolbar_item.html.twig', { 'link': true }) }}
+{% endblock %}
+
+{% block head %}
+    {{ parent() }}
+{% endblock %}
+
+{% block menu %}
+    <span class="label">
+        <strong>EventDebug</strong>
+    </span>
+{% endblock %}
+
+{% block panel %}
+    <h2>Dispatched Events</h2>
+
+    {% if collector.events is empty %}
+        <div class="empty">
+            <p>No events were dispatched.</p>
+        </div>
+    {% else %}
+        <p><strong>Total events:</strong> {{ collector.events|length }}</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Event Name</th>
+                    <th>Duration</th>
+                    <th>timestamp</th>
+                    <th>Data</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for event in collector.events %}
+                    <tr>
+                        <td>{{ event.name }}</td>
+                        <td>{{ '%.2f'|format(event.duration * 1000) }} ms</td>
+                        <td>{{ event.timestamp }} ms</td>
+                        <td>
+                            {% if event.payload is not empty %}
+                                <details>
+                                    <summary>View data</summary>
+                                    <pre>{{ event.payload|json_encode(constant('JSON_PRETTY_PRINT')) }}</pre>
+                                </details>
+                            {% else %}
+                                <em>No data</em>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}

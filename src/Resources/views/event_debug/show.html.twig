@@ -1,0 +1,7 @@
+<h1>{{ event.name }}</h1>
+
+<p>Timestamp: {{ event.timestamp }}</p>
+<p>Duration: {{ event.duration }}</p>
+
+<h2>Payload</h2>
+<pre>{{ dump(event.payload) }}</pre>

@@ -1,0 +1,33 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    Yamous\EventDebugBundle\:
+        resource: '../../*'
+        exclude:
+            - '../src/DependencyInjection/'
+            - '../src/Resources/config/'
+            - '../src/EventDebugBundle.php'
+
+    Yamous\EventDebugBundle\Services\EventLog:
+        shared: true
+        public: true
+
+    Yamous\EventDebugBundle\Debug\LoggingEventDispatcher:
+        decorates: 'event_dispatcher'
+        arguments:
+            $inner: '@.inner'
+            $log: '@Yamous\EventDebugBundle\Services\EventLog'
+
+    Yamous\EventDebugBundle\EventSubscriber\MessengerEventSubscriber:
+        tags: ['kernel.event_subscriber']
+
+    Yamous\EventDebugBundle\DataCollector\EventCollector:
+        arguments:
+            $log: '@Yamous\EventDebugBundle\Services\EventLog'
+        tags:
+            - { name: data_collector, template: '@EventDebug/event_debug/panel.html.twig', id: 'yamous_event_debug' }
+    
+    Yamous\EventDebugBundle\Controller\TestController:
+        tags: ['controller.service_arguments']
